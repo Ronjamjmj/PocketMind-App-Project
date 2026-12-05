@@ -1,0 +1,96 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: "Outfit", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-body: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  }
+
+  html {
+    font-family: var(--font-body);
+    -webkit-tap-highlight-color: transparent;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-[#FFF8E7] text-[#141824] antialiased dark:bg-[#0D1119] dark:text-slate-100;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono-num {
+    font-family: var(--font-display);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .font-code-num {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Neo-Brutalist Playful offset drop shadows */
+.bento-shadow {
+  box-shadow: 4px 4px 0 0 #141824;
+}
+
+.dark .bento-shadow {
+  box-shadow: 4px 4px 0 0 #000000;
+}
+
+.neo-shadow-sm {
+  box-shadow: 2.5px 2.5px 0 0 #141824;
+}
+
+.dark .neo-shadow-sm {
+  box-shadow: 2.5px 2.5px 0 0 #000000;
+}
+
+.sticker-badge {
+  border: 2px solid #141824;
+  box-shadow: 2px 2px 0 0 #141824;
+}
+
+.dark .sticker-badge {
+  border: 2px solid #020617;
+  box-shadow: 2px 2px 0 0 #000000;
+}
+
+.bento-press {
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 140ms cubic-bezier(0.16, 1, 0.3, 1), background-color 140ms ease;
+}
+
+.bento-press:hover {
+  transform: translate(-1px, -1px);
+}
+
+.bento-press:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 0 #141824;
+}
+
+.dark .bento-press:active {
+  box-shadow: 1px 1px 0 0 #000000;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bento-press,
+  .bento-press:hover,
+  .bento-press:active {
+    transition: none;
+    transform: none;
+  }
+}
+
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}

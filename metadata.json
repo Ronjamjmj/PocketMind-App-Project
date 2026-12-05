@@ -1,0 +1,6 @@
+{
+  "name": "PocketMint",
+  "description": "Smart iOS-inspired monthly expense, income, and savings tracker with multi-currency support, analytics dashboards, budget alerts, and encrypted backups.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
